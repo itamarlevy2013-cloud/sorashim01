@@ -1,3 +1,4 @@
+import { asset } from "@/lib/utils"
 import { BookOpen, Award, MapPin, ScrollText, Users, Newspaper, ArrowUp } from "lucide-react"
 import { FrostedFolderLookbook, type FolderSheet } from "@/components/ui/frosted-folder-lookbook"
 import { CountUp } from "@/components/shorashim/count-up"
@@ -5,10 +6,10 @@ import { PosterPress } from "@/components/shorashim/poster-press"
 
 /* The family archive inside the folder: four documents from Moshe's life. */
 const ARCHIVE: FolderSheet[] = [
-  { image: "/images/moshe-portrait.jpg", alt: "דיוקן של משה לוי נחום בצעירותו, בחליפה כהה עם פרח בדש", code: "מסמך 01", title: "משה בצעירותו", detail: "דיוקן משפחתי" },
-  { image: "/images/moshe-later-years.jpg", alt: "משה לוי נחום בגיל מבוגר, עם משקפיים וזקן לבן", code: "מסמך 02", title: "בשנותיו המאוחרות", detail: "\u20661890–1985\u2069" },
-  { image: "/images/book-cover.jpg", alt: "עטיפת הספר ״כרם היה לידידי״ מאת שלמה טבעוני", code: "מסמך 03", title: "כרם היה לידידי", detail: "הספר על חייו" },
-  { image: "/images/street-sign-ceremony.jpg", alt: "טקס חשיפת השלט של רחוב מל״ן, עם קהל של תושבים בסמטה", code: "מסמך 04", title: "רחוב מל״ן", detail: "טקס החשיפה, 2003" },
+  { image: asset("/images/moshe-portrait.jpg"), alt: "דיוקן של משה לוי נחום בצעירותו, בחליפה כהה עם פרח בדש", code: "מסמך 01", title: "משה בצעירותו", detail: "דיוקן משפחתי" },
+  { image: asset("/images/moshe-later-years.jpg"), alt: "משה לוי נחום בגיל מבוגר, עם משקפיים וזקן לבן", code: "מסמך 02", title: "בשנותיו המאוחרות", detail: "\u20661890–1985\u2069" },
+  { image: asset("/images/book-cover.jpg"), alt: "עטיפת הספר ״כרם היה לידידי״ מאת שלמה טבעוני", code: "מסמך 03", title: "כרם היה לידידי", detail: "הספר על חייו" },
+  { image: asset("/images/street-sign-ceremony.jpg"), alt: "טקס חשיפת השלט של רחוב מל״ן, עם קהל של תושבים בסמטה", code: "מסמך 04", title: "רחוב מל״ן", detail: "טקס החשיפה, 2003" },
 ]
 
 const NAV = [
@@ -151,7 +152,7 @@ export default function Home() {
               <p>הדפוס כבר לא פעיל היום, אבל רציתי להבין איך הוא בנה הכול מאפס, מה היה מיוחד בדפוס שלו ואיך הצליח להחזיק מעמד כל כך הרבה שנים. בשבילי זו הזדמנות ללמוד את הסיפור המשפחתי ואת המורשת שהוא השאיר אחריו.</p>
               <p className="text-sm text-muted">מורה: טל עופר</p>
             </div>
-            <Photo src="/images/moshe-later-years.jpg" alt="משה לוי נחום בגיל מבוגר, עם משקפיים וזקן לבן" caption="משה בשנותיו המאוחרות" tilt="rotate-2" />
+            <Photo src={asset("/images/moshe-later-years.jpg")} alt="משה לוי נחום בגיל מבוגר, עם משקפיים וזקן לבן" caption="משה בשנותיו המאוחרות" tilt="rotate-2" />
           </div>
         </Section>
 
@@ -200,7 +201,7 @@ export default function Home() {
         {/* ===== Nickname ===== */}
         <Section id="nick" kicker="כינוי" title="״מוסא אל-פול״">
           <div className="grid items-center gap-12 md:grid-cols-[1fr_1.3fr]">
-            <Photo src="/images/book-cover.jpg" alt="עטיפת הספר ״כרם היה לידידי״ מאת שלמה טבעוני" caption="״כרם היה לידידי״ מאת שלמה טבעוני, הספר על חייו" />
+            <Photo src={asset("/images/book-cover.jpg")} alt="עטיפת הספר ״כרם היה לידידי״ מאת שלמה טבעוני" caption="״כרם היה לידידי״ מאת שלמה טבעוני, הספר על חייו" />
             <div>
               <blockquote className="glass rounded-lg p-6 font-head text-2xl leading-snug md:text-3xl">
                 הוא עמד מתחת לחלון הישיבה, מכר פול חם, <span className="text-tint">והקשיב לשיעורים.</span>
@@ -220,7 +221,7 @@ export default function Home() {
         {/* ===== Photo band ===== */}
         <figure className="relative">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/old-tel-aviv.jpg" alt="צילום ישן של רחוב בתל אביב הקטנה, עם אנשים בכובעים ובניינים נמוכים" className="h-[50vh] w-full object-cover opacity-70 grayscale" />
+          <img src={asset("/images/old-tel-aviv.jpg")} alt="צילום ישן של רחוב בתל אביב הקטנה, עם אנשים בכובעים ובניינים נמוכים" className="h-[50vh] w-full object-cover opacity-70 grayscale" />
           <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" aria-hidden />
           <figcaption className="absolute inset-x-0 bottom-6 text-center text-sm text-muted">תל אביב של הימים ההם. צילום מהתקופה</figcaption>
         </figure>
@@ -252,7 +253,7 @@ export default function Home() {
             </div>
             <figure className="sheet rotate-1 rounded-[2px] p-3 pb-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/street-sign-ceremony.jpg" alt="טקס חשיפת השלט של רחוב מל״ן, עם קהל של תושבים בסמטה" className="aspect-[16/10] w-full object-cover" />
+              <img src={asset("/images/street-sign-ceremony.jpg")} alt="טקס חשיפת השלט של רחוב מל״ן, עם קהל של תושבים בסמטה" className="aspect-[16/10] w-full object-cover" />
               <figcaption className="mt-3 text-sm text-ink/70">טקס חשיפת רחוב מל״ן, בכרם התימנים</figcaption>
             </figure>
           </div>
